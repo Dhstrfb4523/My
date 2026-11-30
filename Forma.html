@@ -25,7 +25,14 @@
 </form>
 
 <table>
-    <tr><th>Покупатель</th><th>Дата</th><th>Товар</th><th>Цена</th><th>Кол-во</th><th>Сумма</th></tr>
+    <tr>
+        <th>Покупатель</th>
+        <th>Дата</th>
+        <th>Товар</th>
+        <th>Цена</th>
+        <th>Кол-во</th>
+        <th>Сумма</th>
+    </tr>
     <tbody id="tableBody"></tbody>
 </table>
 
@@ -44,7 +51,15 @@ function addOrder(e) {
     const sum = price * quantity;
     
     total += sum;
-    document.getElementById('tableBody').innerHTML += `<tr><td>${buyer}</td><td>${date}</td><td>${product}</td><td>${price.toFixed(2)}</td><td>${quantity}</td><td>${sum.toFixed(2)}</td></tr>`;
+    document.getElementById('tableBody').innerHTML += `
+    <tr>
+       <td>${buyer}</td>
+       <td>${date}</td>
+       <td>${product}</td>
+       <td>${price.toFixed(2)}</td>
+       <td>${quantity}</td>
+       <td>${sum.toFixed(2)}</td>
+    </tr>`;
     document.getElementById('total').textContent = `Общая стоимость: ${total.toFixed(2)} ₽`;
     
     e.target.reset();
