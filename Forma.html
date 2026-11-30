@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <title>Заказ</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            max-width: 800px;
+            margin: 30px auto;
+            padding: 20px;
+            background: #f4f6f8;
+        }
+        h1 { color: #2c3e50; }
+        form {
+            background: #fff;
+            padding: 20px;
+            border-radius: 8px;
+            box-shadow: 0 2px 6px rgba(0,0,0,0.1);
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 12px;
+        }
+        label { display: flex; flex-direction: column; font-size: 14px; color: #555; }
+        input {
+            padding: 8px;
+            margin-top: 4px;
+            border: 1px solid #ccc;
+            border-radius: 4px;
+            font-size: 14px;
+        }
+        button {
+            grid-column: span 2;
+            padding: 10px;
+            background: #3498db;
+            color: white;
+            border: none;
+            border-radius: 4px;
+            font-size: 15px;
+            cursor: pointer;
+        }
+        button:hover { background: #2980b9; }
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 25px;
+            background: #fff;
+        }
+        th, td {
+            border: 1px solid #ddd;
+            padding: 10px;
+            text-align: center;
+        }
+        th { background: #34495e; color: white; }
+        tr:nth-child(even) { background: #f9f9f9; }
+        .total {
+            margin-top: 15px;
+            font-size: 20px;
+            font-weight: bold;
+            color: #27ae60;
+            text-align: right;
+        }
+        .del-btn {
+            background: #e74c3c;
+            padding: 4px 10px;
+            font-size: 12px;
+        }
+        .del-btn:hover { background: #c0392b; }
+    </style>
+</head>
+<body>
+
+    <h1>Форма «Заказ»</h1>
+
+    <form id="orderForm" onsubmit="return addRow(event)">
+        <label>Покупатель
+            <input type="text" id="buyer" required>
+        </label>
+        <label>Дата
+            <input type="date" id="date" required>
+        </label>
+        <label>Товар
+            <input type="text" id="product" required>
+        </label>
+        <label>Цена (₽)
+            <input type="number" id="price" min="0" step="0.01" required>
+        </label>
+        <label>Количество
+            <input type="number" id="quantity" min="1" value="1" required>
+        </label>
+        <button type="submit">Добавить в заказ</button>
+    </form>
+
+    <table id="orderTable">
+        <thead>
+            <tr>
+                <th>№</th>
+                <th>Покупатель</th>
+                <th>Дата</th>
+                <th>Товар</th>
+                <th>Цена</th>
+                <th>Кол-во</th>
+                <th>Сумма</th>
+                <th>Действие</th>
+            </tr>
+        </thead>
+        <tbody></tbody>
+    </table>
+
+    <div class="total">Общая стоимость: <span id="total">0.00</span> ₽</div>
+
+    <script>
+        let totalSum = 0;
+        let rowCount = 0;
+
+        function addRow(event) {
+            event.preventDefault();
+
+            const buyer    = document.getElementById('buyer').value.trim();
+            const date     = document.getElementById('date').value;
+            const product  = document.getElementById('product').value.trim();
+            const price    = parseFloat(document.getElementById('price').value);
+            const quantity = parseInt(document.getElementById('quantity').value);
+
+            if (!buyer || !date || !product || isNaN(price) || isNaN(quantity)) return false;
+
+            const sum = price * quantity;
+            totalSum += sum;
+            rowCount++;
+
+            const tbody = document.querySelector('#orderTable tbody');
+            const tr = document.createElement('tr');
+            tr.innerHTML = `
+                <td>${rowCount}</td>
+                <td>${buyer}</td>
+                <td>${date}</td>
+                <td>${product}</td>
+                <td>${price.toFixed(2)}</td>
+                <td>${quantity}</td>
+                <td>${sum.toFixed(2)}</td>
+                <td><button class="del-btn" onclick="deleteRow(this, ${sum})">Удалить</button></td>
+            `;
+            tbody.appendChild(tr);
+
+            document.getElementById('total').textContent = totalSum.toFixed(2);
+            document.getElementById('orderForm').reset();
+            document.getElementById('quantity').value = 1;
+            return false;
+        }
+
+        function deleteRow(btn, sum) {
+            btn.closest('tr').remove();
+            totalSum -= sum;
+            document.getElementById('total').textContent = totalSum.toFixed(2);
+        }
+    </script>
+
+</body>
+</html>
