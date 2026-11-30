@@ -50,7 +50,7 @@ function addOrder(e) {
     const quantity = parseInt(document.getElementById('quantity').value);
     const sum = price * quantity;
     
-    total += sum;
+    total = total + sum;
     document.getElementById('tableBody').innerHTML += `
     <tr>
        <td>${buyer}</td>
