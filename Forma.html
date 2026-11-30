@@ -1,15 +1,13 @@
 <!DOCTYPE html>
-<html lang="ru">
+<html>
 <head>
     <meta charset="UTF-8">
     <title>Заказ</title>
     <style>
         body { font-family: Arial; margin: 20px; }
-        form { margin-bottom: 20px; }
         input { margin: 5px; padding: 5px; }
-        table { border-collapse: collapse; width: 100%; }
-        th, td { border: 1px solid #000; padding: 8px; text-align: left; }
-        th { background: #eee; }
+        table { border-collapse: collapse; width: 100%; margin-top: 20px; }
+        th, td { border: 1px solid #000; padding: 8px; }
         #total { font-weight: bold; margin-top: 10px; }
     </style>
 </head>
@@ -17,25 +15,18 @@
 
 <h2>Заказ</h2>
 
-<form onsubmit="addOrder(event)">
-    <input type="text" id="buyer" placeholder="Покупатель" required>
-    <input type="date" id="date" required>
-    <input type="text" id="product" placeholder="Товар" required>
-    <input type="number" id="price" placeholder="Цена" min="0" step="0.01" required>
-    <input type="number" id="quantity" placeholder="Количество" min="1" value="1" required>
-    <button type="submit">Добавить</button>
+<form onsubmit="add(event)">
+    <input type="text" id="b" placeholder="Покупатель" required>
+    <input type="date" id="d" required>
+    <input type="text" id="p" placeholder="Товар" required>
+    <input type="number" id="c" placeholder="Цена" min="0" step="0.01" required>
+    <input type="number" id="q" placeholder="Кол-во" min="1" value="1" required>
+    <button>Добавить</button>
 </form>
 
 <table>
-    <tr>
-        <th>Покупатель</th>
-        <th>Дата</th>
-        <th>Товар</th>
-        <th>Цена</th>
-        <th>Кол-во</th>
-        <th>Сумма</th>
-    </tr>
-    <tbody id="tbody"></tbody>
+    <tr><th>Покупатель</th><th>Дата</th><th>Товар</th><th>Цена</th><th>Кол-во</th><th>Сумма</th></tr>
+    <tbody id="t"></tbody>
 </table>
 
 <div id="total">Общая стоимость: 0 ₽</div>
@@ -43,32 +34,21 @@
 <script>
 let total = 0;
 
-function addOrder(e) {
+function add(e) {
     e.preventDefault();
+    const b = document.getElementById('b').value;
+    const d = document.getElementById('d').value;
+    const p = document.getElementById('p').value;
+    const c = parseFloat(document.getElementById('c').value);
+    const q = parseInt(document.getElementById('q').value);
+    const s = c * q;
     
-    const buyer = document.getElementById('buyer').value;
-    const date = document.getElementById('date').value;
-    const product = document.getElementById('product').value;
-    const price = parseFloat(document.getElementById('price').value);
-    const quantity = parseInt(document.getElementById('quantity').value);
-    const sum = price * quantity;
-    
-    total += sum;
-    
-    const row = document.createElement('tr');
-    row.innerHTML = `
-        <td>${buyer}</td>
-        <td>${date}</td>
-        <td>${product}</td>
-        <td>${price.toFixed(2)}</td>
-        <td>${quantity}</td>
-        <td>${sum.toFixed(2)}</td>
-    `;
-    document.getElementById('tbody').appendChild(row);
+    total += s;
+    document.getElementById('t').innerHTML += `<tr><td>${b}</td><td>${d}</td><td>${p}</td><td>${c.toFixed(2)}</td><td>${q}</td><td>${s.toFixed(2)}</td></tr>`;
     document.getElementById('total').textContent = `Общая стоимость: ${total.toFixed(2)} ₽`;
     
     e.target.reset();
-    document.getElementById('quantity').value = 1;
+    document.getElementById('q').value = 1;
 }
 </script>
 <a href="index.html">Главная</a>
