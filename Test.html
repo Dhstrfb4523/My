@@ -7,23 +7,19 @@
     <h2>Тест: Информатика и информация</h2>
     <form id="testForm" onsubmit="return checkTest()">
 
-        <!-- Текстовое поле -->
         <p>1. Введите ваше ФИО:</p>
         <input type="text" name="fio" required>
 
-        <!-- Переключатели (radio) — выбор одного варианта -->
         <p>2. Что такое информация?</p>
         <label><input type="radio" name="q2" value="1"> Данные в компьютере</label><br>
         <label><input type="radio" name="q2" value="2"> Сведения об окружающем мире</label><br>
         <label><input type="radio" name="q2" value="3"> Программа</label><br>
 
-        <!-- Переключатели (radio) — выбор одного варианта -->
         <p>3. Единица измерения информации:</p>
         <label><input type="radio" name="q3" value="1"> Герц</label><br>
         <label><input type="radio" name="q3" value="2"> Байт</label><br>
         <label><input type="radio" name="q3" value="3"> Пиксель</label><br>
 
-        <!-- Чекбоксы — выбор нескольких вариантов -->
         <p>4. Выберите устройства ввода информации (несколько вариантов):</p>
         <label><input type="checkbox" name="q4" value="1"> Клавиатура</label><br>
         <label><input type="checkbox" name="q4" value="2"> Монитор</label><br>
@@ -34,23 +30,18 @@
         <br>
         <input type="submit" value="Завершить тест">
     </form>
-
     <div id="result"></div>
-
     <script>
         function checkTest() {
             var score = 0;
             var total = 3;
 
-            // Вопрос 2 — правильный ответ: 2
             var q2 = document.querySelector('input[name="q2"]:checked');
             if (q2 && q2.value === "2") score++;
 
-            // Вопрос 3 — правильный ответ: 2
             var q3 = document.querySelector('input[name="q3"]:checked');
             if (q3 && q3.value === "2") score++;
 
-            // Вопрос 4 — правильные: 1, 3, 5 (клавиатура, мышь, сканер)
             var q4 = document.querySelectorAll('input[name="q4"]:checked');
             var correct4 = ["1", "3", "5"];
             var allCorrect = true;
@@ -59,7 +50,6 @@
             });
             if (q4.length === 3 && allCorrect) score++;
 
-            // Оценка
             var grade;
             if (score === 3) grade = 5;
             else if (score === 2) grade = 4;
@@ -69,7 +59,6 @@
             document.getElementById("result").innerHTML =
                 "<h3>Результат: " + score + " из " + total + "</h3>" +
                 "<h3>Оценка: " + grade + "</h3>";
-
             return false;
         }
     </script>
