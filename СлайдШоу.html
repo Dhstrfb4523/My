@@ -5,29 +5,30 @@
 </head>
 <body>
     <h2>Слайд-шоу</h2>
-    <img id="slide" src="https://via.placeholder.com/400x300/FF0000/FFFFFF?text=Слайд+1" width="400" height="300">
+
+    <img id="slide" src="img/Slide1.jpg" width="500">
 
     <script>
         var images = [
-            "https://via.placeholder.com/400x300/FF0000/FFFFFF?text=Слайд+1",
-            "https://via.placeholder.com/400x300/00FF00/FFFFFF?text=Слайд+2",
-            "https://via.placeholder.com/400x300/0000FF/FFFFFF?text=Слайд+3",
-            "https://via.placeholder.com/400x300/FFFF00/000000?text=Слайд+4",
-            "https://via.placeholder.com/400x300/FF00FF/FFFFFF?text=Слайд+5"
+            "img/Slide1.jpg",
+            "img/Slide2.jpg",
+            "img/Slide3.jpg",
+            "img/Slide4.jpg"
         ];
 
-        var current = 0;
+        var current = 0; 
 
         function changeSlide() {
-            current++;
+            current++; 
+
             if (current >= images.length) {
                 current = 0;
             }
+
             document.getElementById("slide").src = images[current];
         }
 
         setInterval(changeSlide, 2000);
     </script>
-    <a href="index.html">Главная</a>
 </body>
 </html>
