@@ -3,33 +3,97 @@
 <head>
     <meta charset="UTF-8">
     <title>Форма с валидацией</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: #f0f2f5;
+            display: flex;
+            justify-content: center;
+            padding: 30px;
+        }
+        .form-box {
+            background: #dce3ed;
+            border: 2px solid #3b5998;
+            border-radius: 8px;
+            padding: 35px 40px;
+            width: 520px;
+        }
+        .form-box h2 {
+            margin-bottom: 25px;
+            color: #222;
+        }
+        .form-box label {
+            font-weight: bold;
+            font-size: 14px;
+            display: block;
+            margin-bottom: 6px;
+        }
+        .form-box input,
+        .form-box select {
+            width: 100%;
+            padding: 10px 12px;
+            border: 1px solid #b0b8c4;
+            border-radius: 6px;
+            font-size: 14px;
+            margin-bottom: 4px;
+            background: #fff;
+        }
+        .form-box input:focus,
+        .form-box select:focus {
+            border-color: #3b5998;
+            outline: none;
+        }
+        .form-box button {
+            width: 100%;
+            padding: 12px;
+            background: #3b5998;
+            color: #fff;
+            border: none;
+            border-radius: 6px;
+            font-size: 15px;
+            font-weight: bold;
+            cursor: pointer;
+            margin-top: 10px;
+        }
+        .form-box button:hover {
+            background: #2d4373;
+        }
+        .err { color: red; font-size: 12px; margin-bottom: 10px; }
+        .ok  { color: green; font-size: 13px; margin-top: 10px; }
+    </style>
 </head>
 <body>
 
-<h2>Запись на приём</h2>
+<div class="form-box">
+    <h2>Запись на приём</h2>
 
-<form id="f" novalidate>
-    <label>Имя *<br><input id="name" placeholder="Введите имя"></label>
-    <div id="e1" style="color:red;display:none">Введите имя</div><br>
+    <form id="f" novalidate>
 
-    <label>Телефон *<br><input id="phone" placeholder="12–16 символов"></label>
-    <div id="e2" style="color:red;display:none">Телефон: 12–16 символов</div><br>
+        <label>Полное имя *</label>
+        <input id="name" placeholder="Введите ваше полное имя">
+        <div class="err" id="e1" style="display:none">Введите имя</div>
 
-    <label>Email *<br><input id="email" placeholder="Введите email"></label>
-    <div id="e3" style="color:red;display:none">Некорректный email</div><br>
+        <label>Номер телефона *</label>
+        <input id="phone" placeholder="Введите номер телефона (12–16 символов)">
+        <div class="err" id="e2" style="display:none">Телефон: 12–16 символов</div>
 
-    <label>Город *<br>
-    <select id="city">
-        <option value="">-- Выберите --</option>
-        <option>Москва</option><option>Санкт-Петербург</option>
-        <option>Слободской</option><option>Киров</option>
-        <option>Новосибирск</option><option>Екатеринбург</option>
-    </select></label>
-    <div id="e4" style="color:red;display:none">Выберите город</div><br>
+        <label>Электронная почта *</label>
+        <input id="email" placeholder="Введите ваш email">
+        <div class="err" id="e3" style="display:none">Некорректный email</div>
 
-    <button type="submit">Отправить</button>
-    <div id="res"></div>
-</form>
+        <label>Город *</label>
+        <select id="city">
+            <option value="">-- Выберите город --</option>
+            <option>Москва</option><option>Санкт-Петербург</option>
+            <option>Слободской</option><option>Киров</option>
+            <option>Новосибирск</option><option>Екатеринбург</option>
+        </select>
+        <div class="err" id="e4" style="display:none">Выберите город</div>
+
+        <button type="submit">Записаться на приём</button>
+        <div id="res"></div>
+    </form>
+</div>
 
 <script>
 const f = document.getElementById('f');
@@ -59,13 +123,13 @@ f.addEventListener('submit', e => {
 
     const res = document.getElementById('res');
     if (ok) {
-        res.style.color = 'green';
-        res.textContent = 'Форма отправлена!';
+        res.className = 'ok';
+        res.textContent = 'Форма успешно отправлена!';
         alert('Спасибо, ' + document.getElementById('name').value.trim() + '!');
         f.reset();
     } else {
-        res.style.color = 'red';
-        res.textContent = 'Исправьте ошибки';
+        res.className = 'err';
+        res.textContent = 'Исправьте ошибки в форме';
     }
 });
 </script>
