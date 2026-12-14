@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <title>Форма с валидацией</title>
+</head>
+<body>
+
+<h2>Запись на приём</h2>
+
+<form id="f" novalidate>
+    <label>Имя *<br><input id="name" placeholder="Введите имя"></label>
+    <div id="e1" style="color:red;display:none">Введите имя</div><br>
+
+    <label>Телефон *<br><input id="phone" placeholder="12–16 символов"></label>
+    <div id="e2" style="color:red;display:none">Телефон: 12–16 символов</div><br>
+
+    <label>Email *<br><input id="email" placeholder="Введите email"></label>
+    <div id="e3" style="color:red;display:none">Некорректный email</div><br>
+
+    <label>Город *<br>
+    <select id="city">
+        <option value="">-- Выберите --</option>
+        <option>Москва</option><option>Санкт-Петербург</option>
+        <option>Слободской</option><option>Киров</option>
+        <option>Новосибирск</option><option>Екатеринбург</option>
+    </select></label>
+    <div id="e4" style="color:red;display:none">Выберите город</div><br>
+
+    <button type="submit">Отправить</button>
+    <div id="res"></div>
+</form>
+
+<script>
+const f = document.getElementById('f');
+const fields = [
+    { id: 'name',  err: 'e1', check: v => v.trim() !== '' },
+    { id: 'phone', err: 'e2', check: v => v.trim().length >= 12 && v.trim().length <= 16 },
+    { id: 'email', err: 'e3', check: v => /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v.trim()) },
+    { id: 'city',  err: 'e4', check: v => v !== '' }
+];
+
+fields.forEach(({ id, err, check }) => {
+    const el = document.getElementById(id);
+    el.addEventListener('input', () => {
+        document.getElementById(err).style.display = check(el.value) ? 'none' : 'block';
+    });
+});
+
+f.addEventListener('submit', e => {
+    e.preventDefault();
+    let ok = true;
+    fields.forEach(({ id, err, check }) => {
+        const el = document.getElementById(id);
+        const valid = check(el.value);
+        document.getElementById(err).style.display = valid ? 'none' : 'block';
+        if (!valid) ok = false;
+    });
+
+    const res = document.getElementById('res');
+    if (ok) {
+        res.style.color = 'green';
+        res.textContent = 'Форма отправлена!';
+        alert('Спасибо, ' + document.getElementById('name').value.trim() + '!');
+        f.reset();
+    } else {
+        res.style.color = 'red';
+        res.textContent = 'Исправьте ошибки';
+    }
+});
+</script>
+
+</body>
+</html>
