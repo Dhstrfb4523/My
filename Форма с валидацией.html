@@ -7,6 +7,9 @@
         body {
             font-family: Arial, sans-serif;
             background: #f0f2f5;
+            margin: 0;
+        }
+        .form-wrapper {
             display: flex;
             justify-content: center;
             padding: 30px;
@@ -19,6 +22,7 @@
             width: 520px;
         }
         .form-box h2 {
+            margin-top: 0;
             margin-bottom: 25px;
             color: #222;
         }
@@ -31,6 +35,7 @@
         .form-box input,
         .form-box select {
             width: 100%;
+            box-sizing: border-box;
             padding: 10px 12px;
             border: 1px solid #b0b8c4;
             border-radius: 6px;
@@ -64,75 +69,86 @@
 </head>
 <body>
 
-<div class="form-box">
-    <h2>Форма</h2>
+<table width="100%" cellpadding="5" cellspacing="0">
+    <tr>
+        <td width="150" valign="top" bgcolor="#f0f0f0">
+            <script src="menu.js"></script>
+        </td>
+        <td valign="top">
+            <div class="form-wrapper">
+                <div class="form-box">
+                    <h2>Форма</h2>
 
-    <form id="f" novalidate>
+                    <form id="f" novalidate>
 
-        <label>Полное имя *</label>
-        <input id="name" placeholder="Введите ваше полное имя">
-        <div class="err" id="e1" style="display:none">Введите имя</div>
+                        <label>Полное имя *</label>
+                        <input id="name" placeholder="Введите ваше полное имя">
+                        <div class="err" id="e1" style="display:none">Введите имя</div>
 
-        <label>Номер телефона *</label>
-        <input id="phone" placeholder="Введите номер телефона (12–16 символов)">
-        <div class="err" id="e2" style="display:none">Телефон: 12–16 символов</div>
+                        <label>Номер телефона *</label>
+                        <input id="phone" placeholder="Введите номер телефона (12–16 символов)">
+                        <div class="err" id="e2" style="display:none">Телефон: 12–16 символов</div>
 
-        <label>Электронная почта *</label>
-        <input id="email" placeholder="Введите ваш email">
-        <div class="err" id="e3" style="display:none">Некорректный email</div>
+                        <label>Электронная почта *</label>
+                        <input id="email" placeholder="Введите ваш email">
+                        <div class="err" id="e3" style="display:none">Некорректный email</div>
 
-        <label>Город *</label>
-        <select id="city">
-            <option value="">-- Выберите город --</option>
-            <option>Москва</option><option>Санкт-Петербург</option>
-            <option>Слободской</option><option>Киров</option>
-            <option>Новосибирск</option><option>Екатеринбург</option>
-        </select>
-        <div class="err" id="e4" style="display:none">Выберите город</div>
+                        <label>Город *</label>
+                        <select id="city">
+                            <option value="">-- Выберите город --</option>
+                            <option>Москва</option><option>Санкт-Петербург</option>
+                            <option>Слободской</option><option>Киров</option>
+                            <option>Новосибирск</option><option>Екатеринбург</option>
+                        </select>
+                        <div class="err" id="e4" style="display:none">Выберите город</div>
 
-        <button type="submit">Записаться на приём</button>
-        <div id="res"></div>
-    </form>
-</div>
+                        <button type="submit">Записаться на приём</button>
+                        <div id="res"></div>
+                    </form>
+                </div>
+            </div>
 
-<script>
-const f = document.getElementById('f');
-const fields = [
-    { id: 'name',  err: 'e1', check: v => v.trim() !== '' },
-    { id: 'phone', err: 'e2', check: v => v.trim().length >= 12 && v.trim().length <= 16 },
-    { id: 'email', err: 'e3', check: v => /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v.trim()) },
-    { id: 'city',  err: 'e4', check: v => v !== '' }
-];
+            <script>
+            const f = document.getElementById('f');
+            const fields = [
+                { id: 'name',  err: 'e1', check: v => v.trim() !== '' },
+                { id: 'phone', err: 'e2', check: v => v.trim().length >= 12 && v.trim().length <= 16 },
+                { id: 'email', err: 'e3', check: v => /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v.trim()) },
+                { id: 'city',  err: 'e4', check: v => v !== '' }
+            ];
 
-fields.forEach(({ id, err, check }) => {
-    const el = document.getElementById(id);
-    el.addEventListener('input', () => {
-        document.getElementById(err).style.display = check(el.value) ? 'none' : 'block';
-    });
-});
+            fields.forEach(({ id, err, check }) => {
+                const el = document.getElementById(id);
+                el.addEventListener('input', () => {
+                    document.getElementById(err).style.display = check(el.value) ? 'none' : 'block';
+                });
+            });
 
-f.addEventListener('submit', e => {
-    e.preventDefault();
-    let ok = true;
-    fields.forEach(({ id, err, check }) => {
-        const el = document.getElementById(id);
-        const valid = check(el.value);
-        document.getElementById(err).style.display = valid ? 'none' : 'block';
-        if (!valid) ok = false;
-    });
+            f.addEventListener('submit', e => {
+                e.preventDefault();
+                let ok = true;
+                fields.forEach(({ id, err, check }) => {
+                    const el = document.getElementById(id);
+                    const valid = check(el.value);
+                    document.getElementById(err).style.display = valid ? 'none' : 'block';
+                    if (!valid) ok = false;
+                });
 
-    const res = document.getElementById('res');
-    if (ok) {
-        res.className = 'ok';
-        res.textContent = 'Форма успешно отправлена!';
-        alert('Спасибо, ' + document.getElementById('name').value.trim() + '!');
-        f.reset();
-    } else {
-        res.className = 'err';
-        res.textContent = 'Исправьте ошибки в форме';
-    }
-});
-</script>
+                const res = document.getElementById('res');
+                if (ok) {
+                    res.className = 'ok';
+                    res.textContent = 'Форма успешно отправлена!';
+                    alert('Спасибо, ' + document.getElementById('name').value.trim() + '!');
+                    f.reset();
+                } else {
+                    res.className = 'err';
+                    res.textContent = 'Исправьте ошибки в форме';
+                }
+            });
+            </script>
+        </td>
+    </tr>
+</table>
+
 </body>
-    <a href="index.html">Главная</a>
 </html>
