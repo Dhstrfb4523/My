@@ -14,52 +14,61 @@ function showData() {
     }
     
     msg += "<P><B>Курс:</B> " + form.course.value + "</P>";
-  
+    
     var langs = "";
     for (var i = 0; i < form.lang.length; i++) {
-        if (form.lang[i].checked) langs += form.lang[i].value;
+        if (form.lang[i].checked) langs += form.lang[i].value + " ";
     }
     msg += "<P><B>Языки:</B> " + (langs || "не выбрано") + "</P>";
     
     msg += "<P><B>О себе:</B> " + form.about.value + "</P>";
-    
+ 
     document.getElementById("result").innerHTML = msg;
 }
 </SCRIPT>
 </HEAD>
 <BODY>
-<h1>АНКЕТА</h1>
-<FORM>
-<BR>Ваше имя: <INPUT TYPE='text' NAME='name'><BR>
 
-<BR>Ваш пол:
-<INPUT TYPE='radio' NAME='gender' VALUE='Мужской'>Мужской
-<INPUT TYPE='radio' NAME='gender' VALUE='Женский'>Женский<BR>
+<table width="100%" cellpadding="5" cellspacing="0">
+    <tr>
+        <!-- Левая колонка с меню -->
+        <td width="150" valign="top" bgcolor="#f0f0f0">
+            <script src="menu.js"></script>
+        </td>
 
-<BR><B>На каком вы курсе ?</B></BR>
-<select NAME="course">
-<option value="первый">первый</option>
-<option value="второй">второй</option>
-<option value="третий">третий</option>
-<option value="четвёртый">четвёртый</option>
-</select><BR>
+        <td valign="top">
+            <h1>АНКЕТА</h1>
+            <FORM>
+                <BR>Ваше имя: <INPUT TYPE='text' NAME='name'><BR>
 
-<BR><B>Какие языки программирования вы знаете ?</B></BR>
-<INPUT TYPE='checkbox' NAME='lang' VALUE='Паскаль'>Паскаль<BR>
-<INPUT TYPE='checkbox' NAME='lang' VALUE='СИ'>СИ<BR>
-<INPUT TYPE='checkbox' NAME='lang' VALUE='Ассемблер'>Ассемблер<BR>
+                <BR>Ваш пол:
+                <INPUT TYPE='radio' NAME='gender' VALUE='Мужской'>Мужской
+                <INPUT TYPE='radio' NAME='gender' VALUE='Женский'>Женский<BR>
 
-<BR><B>Напишите несколько слов о себе</B></BR>
-<TEXTAREA NAME='about' ROWS='3' COLS='40'></TEXTAREA><BR>
+                <BR><B>На каком вы курсе ?</B><BR>
+                <select NAME="course">
+                    <option value="первый">первый</option>
+                    <option value="второй">второй</option>
+                    <option value="третий">третий</option>
+                    <option value="четвёртый">четвёртый</option>
+                </select><BR>
 
-<INPUT TYPE='button' VALUE='Отправка данных' ONCLICK='showData()'>
-<INPUT TYPE='reset' VALUE='Сброс значений полей'>
-</FORM>
+                <BR><B>Какие языки программирования вы знаете ?</B><BR>
+                <INPUT TYPE='checkbox' NAME='lang' VALUE='Паскаль'>Паскаль<BR>
+                <INPUT TYPE='checkbox' NAME='lang' VALUE='СИ'>СИ<BR>
+                <INPUT TYPE='checkbox' NAME='lang' VALUE='Ассемблер'>Ассемблер<BR>
 
-<DIV ID="result" STYLE="margin-top: 20px; padding: 15px; border: 1px solid #333; background: #f0f0f0;"></DIV>
+                <BR><B>Напишите несколько слов о себе</B><BR>
+                <TEXTAREA NAME='about' ROWS='3' COLS='40'></TEXTAREA><BR>
 
-<BR>
-<a href="index.html">Главная</a>
-<a href="Tables.html">Таблицы</a>
+                <INPUT TYPE='button' VALUE='Отправка данных' ONCLICK='showData()'>
+                <INPUT TYPE='reset' VALUE='Сброс значений полей'>
+            </FORM>
+
+            <DIV ID="result" STYLE="margin-top: 20px; padding: 15px; border: 1px solid #333; background: #f0f0f0;"></DIV>
+        </td>
+    </tr>
+</table>
+
 </BODY>
 </HTML>
