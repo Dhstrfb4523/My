@@ -1,35 +1,46 @@
 <!DOCTYPE html>
-<html>
+<html lang="ru">
 <head>
+    <meta charset="UTF-8">
     <title>Слайд-шоу</title>
 </head>
 <body>
-    <h2>Слайд-шоу</h2>
 
-    <img id="slide" src="img/Slide1.jpg" width="500">
+<table width="100%" cellpadding="5" cellspacing="0">
+    <tr>
+        <td width="150" valign="top" bgcolor="#f0f0f0">
+            <script src="menu.js"></script>
+        </td>
+        <td valign="top">
+            <h2>Слайд-шоу</h2>
 
-    <script>
-        var images = [
-            "img/Slide1.jpg",
-            "img/Slide2.jpg",
-            "img/Slide3.jpg",
-            "img/Slide4.jpg"
-        ];
+            <img id="slide" src="img/Slide1.jpg" width="500">
 
-        var current = 0; 
+            <script>
+                var images = [
+                    "img/Slide1.jpg",
+                    "img/Slide2.jpg",
+                    "img/Slide3.jpg",
+                    "img/Slide4.jpg"
+                ];
 
-        function changeSlide() {
-            current++; 
+                var current = 0; 
 
-            if (current >= images.length) {
-                current = 0;
-            }
+                function changeSlide() {
+                    current++; 
 
-            document.getElementById("slide").src = images[current];
-        }
+                    if (current >= images.length) {
+                        current = 0;
+                    }
 
-        setInterval(changeSlide, 2000);
-    </script>
-    <a href="index.html">Главная</a>
+                    document.getElementById("slide").src = images[current];
+                }
+
+                setInterval(changeSlide, 2000);
+            </script>
+        </td>
+    </tr>
+</table>
+
 </body>
 </html>
