@@ -5,6 +5,14 @@
     <link rel="stylesheet" href="style.css">
     <title>Светофор</title>
     <style>
+        body {
+            margin: 0;
+        }
+        .traffic-wrapper {
+            position: relative;
+            min-height: 550px;
+            padding: 15px;
+        }
         .circle {
             width: 125px;
             height: 125px;
@@ -27,14 +35,23 @@
     </style>
 </head>
 <body>
-    
-    <input type="button" value="переключить" style="background: #11aaff; font-size: 20px;" onclick="change()" />
-    <div class="fon" id="fon">
-        <div class="circle" id="circle" style="top: 5%; background: red;"></div>
-        <div class="circle" id="circle2" style="top: 35%; background: gray;"></div>
-        <div class="circle" id="circle3" style="top: 65%; background: gray;"></div>
-    </div>
-    <script>
+
+<table width="100%" cellpadding="5" cellspacing="0">
+    <tr>
+        <td width="150" valign="top" bgcolor="#f0f0f0">
+            <script src="menu.js"></script>
+        </td>
+        <td valign="top">
+            <div class="traffic-wrapper">
+                <input type="button" value="переключить" style="background: #11aaff; font-size: 20px;" onclick="change()" />
+                <div class="fon" id="fon">
+                    <div class="circle" id="circle" style="top: 5%; background: red;"></div>
+                    <div class="circle" id="circle2" style="top: 35%; background: gray;"></div>
+                    <div class="circle" id="circle3" style="top: 65%; background: gray;"></div>
+                </div>
+            </div>
+
+            <script>
                 function change(){
                     let c1 = document.getElementById("circle");
                     let c2 = document.getElementById("circle2");
@@ -44,20 +61,20 @@
                         c2.style.background = "yellow";
 
                         setTimeout(function() {
-                            c1.style.background = "gray"
-                            c2.style.background = "gray"
-                            c3.style.background = "#00ff00"
+                            c1.style.background = "gray";
+                            c2.style.background = "gray";
+                            c3.style.background = "#00ff00";
                         }, 1500);
                     }
-
                     else if (c1.style.background == "gray") {
-                        for (let i = 0; i < 6;i++){
+                        for (let i = 0; i < 6; i++){
                             setTimeout(function(){
-                                if ( i % 2 == 0){
+                                if (i % 2 == 0){
                                     c3.style.background = "gray";
-                                } else {c3.style.background = "#00ff00";
-                                  }
-                            }, i*400)
+                                } else {
+                                    c3.style.background = "#00ff00";
+                                }
+                            }, i * 400);
                         }
 
                         setTimeout(function(){
@@ -65,14 +82,16 @@
                             c2.style.background = "yellow";
                         }, 2400);
 
-
                         setTimeout(function(){
                             c1.style.background = "red";
                             c2.style.background = "gray";
                         }, 3900);
                     }
                 }
-    </script>
-    <a href="index.html">Главная</a>
+            </script>
+        </td>
+    </tr>
+</table>
+
 </body>
 </html>
