@@ -2,11 +2,18 @@
 <html lang="ru">
 <head>
     <meta charset="UTF-8">
-    <link rel="stylesheet" href="style.css">
     <title>Светофор</title>
     <style>
         body {
             margin: 0;
+            font-family: Arial, sans-serif;
+        }
+        .menu-col {
+            width: 180px;
+            min-width: 180px;
+            background-color: #f0f0f0;
+            vertical-align: top;
+            padding: 10px;
         }
         .traffic-wrapper {
             position: relative;
@@ -22,7 +29,6 @@
             left: 50%;
             transform: translateX(-50%);
         }
-
         .fon {
             width: 250px;
             height: 475px;
@@ -36,9 +42,9 @@
 </head>
 <body>
 
-<table width="100%" cellpadding="5" cellspacing="0">
+<table width="100%" cellpadding="0" cellspacing="0">
     <tr>
-        <td width="150" valign="top" bgcolor="#f0f0f0">
+        <td class="menu-col">
             <script src="menu.js"></script>
         </td>
         <td valign="top">
