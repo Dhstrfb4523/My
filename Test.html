@@ -1,82 +1,92 @@
 <!DOCTYPE html>
-<html>
+<html lang="ru">
 <head>
+    <meta charset="UTF-8">
     <title>Тест по информатике</title>
 </head>
 <body>
-    <h2>Тест: Информатика и информация</h2>
 
-    <form id="testForm" onsubmit="return checkTest()">
-        
-        <p>1. Введите ваше ФИО:</p>
-        <input type="text" name="fio" required>
+<table width="100%" cellpadding="5" cellspacing="0">
+    <tr>
+        <td width="150" valign="top" bgcolor="#f0f0f0">
+            <script src="menu.js"></script>
+        </td>
+        <td valign="top">
+            <h2>Тест: Информатика и информация</h2>
 
-        <p>2. Что такое информация?</p>
-        <label><input type="radio" name="q2" value="1"> Данные в компьютере</label><br>
-        <label><input type="radio" name="q2" value="2"> Сведения об окружающем мире</label><br>
-        <label><input type="radio" name="q2" value="3"> Программа</label><br>
+            <form id="testForm" onsubmit="return checkTest()">
+                
+                <p>1. Введите ваше ФИО:</p>
+                <input type="text" name="fio" required>
 
-        <p>3. Единица измерения информации:</p>
-        <label><input type="radio" name="q3" value="1"> Герц</label><br>
-        <label><input type="radio" name="q3" value="2"> Байт</label><br>
-        <label><input type="radio" name="q3" value="3"> Пиксель</label><br>
+                <p>2. Что такое информация?</p>
+                <label><input type="radio" name="q2" value="1"> Данные в компьютере</label><br>
+                <label><input type="radio" name="q2" value="2"> Сведения об окружающем мире</label><br>
+                <label><input type="radio" name="q2" value="3"> Программа</label><br>
 
-        <p>4. Выберите устройства ввода (несколько вариантов):</p>
-        <label><input type="checkbox" name="q4" value="1"> Клавиатура</label><br>
-        <label><input type="checkbox" name="q4" value="2"> Монитор</label><br>
-        <label><input type="checkbox" name="q4" value="3"> Мышь</label><br>
-        <label><input type="checkbox" name="q4" value="4"> Принтер</label><br>
-        <label><input type="checkbox" name="q4" value="5"> Сканер</label><br>
+                <p>3. Единица измерения информации:</p>
+                <label><input type="radio" name="q3" value="1"> Герц</label><br>
+                <label><input type="radio" name="q3" value="2"> Байт</label><br>
+                <label><input type="radio" name="q3" value="3"> Пиксель</label><br>
 
-        <br>
-        <input type="submit" value="Завершить тест">
-    </form>
+                <p>4. Выберите устройства ввода (несколько вариантов):</p>
+                <label><input type="checkbox" name="q4" value="1"> Клавиатура</label><br>
+                <label><input type="checkbox" name="q4" value="2"> Монитор</label><br>
+                <label><input type="checkbox" name="q4" value="3"> Мышь</label><br>
+                <label><input type="checkbox" name="q4" value="4"> Принтер</label><br>
+                <label><input type="checkbox" name="q4" value="5"> Сканер</label><br>
 
-    <div id="result"></div>
+                <br>
+                <input type="submit" value="Завершить тест">
+            </form>
 
-    <a href="index.html">Главная</a>
+            <div id="result"></div>
 
-    <script>
-        function checkTest() {
-            var score = 0;
+            <script>
+                function checkTest() {
+                    var score = 0;
 
-            var q2 = document.querySelector('input[name="q2"]:checked');
-            if (q2 && q2.value === "2") {
-                score++;
-            }
+                    var q2 = document.querySelector('input[name="q2"]:checked');
+                    if (q2 && q2.value === "2") {
+                        score++;
+                    }
 
-            var q3 = document.querySelector('input[name="q3"]:checked');
-            if (q3 && q3.value === "2") {
-                score++;
-            }
+                    var q3 = document.querySelector('input[name="q3"]:checked');
+                    if (q3 && q3.value === "2") {
+                        score++;
+                    }
 
-            var checkedBoxes = document.querySelectorAll('input[name="q4"]:checked');
-            var isCountCorrect = (checkedBoxes.length === 3);
-            var hasWrongAnswers = false;
-            for (var i = 0; i < checkedBoxes.length; i++) {
-                if (checkedBoxes[i].value === "2" || checkedBoxes[i].value === "4") {
-                    hasWrongAnswers = true;
+                    var checkedBoxes = document.querySelectorAll('input[name="q4"]:checked');
+                    var isCountCorrect = (checkedBoxes.length === 3);
+                    var hasWrongAnswers = false;
+                    for (var i = 0; i < checkedBoxes.length; i++) {
+                        if (checkedBoxes[i].value === "2" || checkedBoxes[i].value === "4") {
+                            hasWrongAnswers = true;
+                        }
+                    }
+
+                    if (isCountCorrect && !hasWrongAnswers) {
+                        score++;
+                    }
+
+                    var grade = 2; 
+                    if (score === 3) {
+                        grade = 5;
+                    } else if (score === 2) {
+                        grade = 4;
+                    } else if (score === 1) {
+                        grade = 3;
+                    }
+
+                    document.getElementById("result").innerHTML = 
+                        "<h3>Правильных ответов: " + score + " из 3</h3>" +
+                        "<h3>Ваша оценка: " + grade + "</h3>";
+                    return false;
                 }
-            }
+            </script>
+        </td>
+    </tr>
+</table>
 
-            if (isCountCorrect && !hasWrongAnswers) {
-                score++;
-            }
-
-            var grade = 2; 
-            if (score === 3) {
-                grade = 5;
-            } else if (score === 2) {
-                grade = 4;
-            } else if (score === 1) {
-                grade = 3;
-            }
-
-            document.getElementById("result").innerHTML = 
-                "<h3>Правильных ответов: " + score + " из 3</h3>" +
-                "<h3>Ваша оценка: " + grade + "</h3>";
-            return false;
-        }
-    </script>
 </body>
 </html>
