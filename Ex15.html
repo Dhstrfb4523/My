@@ -6,7 +6,10 @@
     <style>
         body {
             font-family: Arial, sans-serif;
-            margin: 20px;
+            margin: 0;
+        }
+        .main-content {
+            padding: 20px;
         }
         .form-group {
             margin-bottom: 15px;
@@ -37,88 +40,100 @@
 </head>
 <body>
 
-    <h2>Форма заполнения данных</h2>
-    <form name="contactForm" onsubmit="return validateForm()">
+<table width="100%" cellpadding="5" cellspacing="0">
+    <tr>
+        <!-- Левая колонка с меню -->
+        <td width="150" valign="top" bgcolor="#f0f0f0">
+            <script src="menu.js"></script>
+        </td>
 
-        <div class="form-group">
-            <label for="username">Ваше имя<span class="required-mark"></span>:</label>
-            <input type="text" id="username" name="username">
-        </div>
+        <!-- Правая колонка с формой -->
+        <td valign="top" class="main-content">
+            <h2>Форма заполнения данных</h2>
+            <form name="contactForm" onsubmit="return validateForm()">
 
-        <div class="form-group">
-            <label for="password">Пароль <span class="required-mark"></span>:</label>
-            <input type="password" id="password" name="password">
-        </div>
+                <div class="form-group">
+                    <label for="username">Ваше имя<span class="required-mark"></span>:</label>
+                    <input type="text" id="username" name="username">
+                </div>
 
-        <div class="form-group">
-            <label for="confirmPassword">Подтверждение пароля<span class="required-mark"></span>:</label>
-            <input type="password" id="confirmPassword" name="confirmPassword">
-        </div>
+                <div class="form-group">
+                    <label for="password">Пароль <span class="required-mark"></span>:</label>
+                    <input type="password" id="password" name="password">
+                </div>
 
-        <div class="form-group">
-            <label for="email">Электронный адрес<span class="required-mark"></span>:</label>
-            <input type="text" id="email" name="email">
-        </div>
+                <div class="form-group">
+                    <label for="confirmPassword">Подтверждение пароля<span class="required-mark"></span>:</label>
+                    <input type="password" id="confirmPassword" name="confirmPassword">
+                </div>
 
-        <div class="form-group">
-            <label for="subject">Тема сообщения:</label>
-            <input type="text" id="subject" name="subject">
-        </div>
+                <div class="form-group">
+                    <label for="email">Электронный адрес<span class="required-mark"></span>:</label>
+                    <input type="text" id="email" name="email">
+                </div>
 
-        <div class="form-group">
-            <label for="message">Сообщение<span class="required-mark"></span>:</label>
-            <textarea id="message" name="message"></textarea>
-        </div>
+                <div class="form-group">
+                    <label for="subject">Тема сообщения:</label>
+                    <input type="text" id="subject" name="subject">
+                </div>
 
-        <div class="buttons">
-            <input type="submit" value="Отправить">
-            <input type="reset" value="Очистить">
-        </div>
-    </form>
+                <div class="form-group">
+                    <label for="message">Сообщение<span class="required-mark"></span>:</label>
+                    <textarea id="message" name="message"></textarea>
+                </div>
 
-    <script>
-        function validateForm() {
-            var form = document.contactForm;
-            var nameField = form.username;
-            var passField = form.password;
-            var confirmPassField = form.confirmPassword;
-            var emailField = form.email;
-            var messageField = form.message;
+                <div class="buttons">
+                    <input type="submit" value="Отправить">
+                    <input type="reset" value="Очистить">
+                </div>
+            </form>
 
-            if (nameField.value.trim() === "") {
-                alert("Пожалуйста, введите ваше имя.");
-                nameField.focus(); // Курсор в поле имени
-                return false;
-            }
+            <script>
+                function validateForm() {
+                    var form = document.contactForm;
+                    var nameField = form.username;
+                    var passField = form.password;
+                    var confirmPassField = form.confirmPassword;
+                    var emailField = form.email;
+                    var messageField = form.message;
 
-            if (passField.value.length <= 4) {
-                alert("Пароль должен содержать более 4 символов.");
-                passField.focus(); // Курсор в поле пароля
-                return false;
-            }
+                    if (nameField.value.trim() === "") {
+                        alert("Пожалуйста, введите ваше имя.");
+                        nameField.focus(); // Курсор в поле имени
+                        return false;
+                    }
 
-            if (passField.value !== confirmPassField.value) {
-                alert("Пароли не совпадают.");
-                confirmPassField.focus(); // Курсор в поле подтверждения пароля
-                return false;
-            }
+                    if (passField.value.length <= 4) {
+                        alert("Пароль должен содержать более 4 символов.");
+                        passField.focus(); // Курсор в поле пароля
+                        return false;
+                    }
 
-            if (emailField.value.trim() === "" || emailField.value.indexOf("@") === -1) {
-                alert("Введите корректный электронный адрес (должен содержать @).");
-                emailField.focus(); // Курсор в поле email
-                return false;
-            }
+                    if (passField.value !== confirmPassField.value) {
+                        alert("Пароли не совпадают.");
+                        confirmPassField.focus(); // Курсор в поле подтверждения пароля
+                        return false;
+                    }
 
-            if (messageField.value.trim().length <= 10) {
-                alert("Сообщение должно содержать более 10 символов.");
-                messageField.focus(); // Курсор в поле сообщения
-                return false;
-            }
+                    if (emailField.value.trim() === "" || emailField.value.indexOf("@") === -1) {
+                        alert("Введите корректный электронный адрес (должен содержать @).");
+                        emailField.focus(); // Курсор в поле email
+                        return false;
+                    }
 
-            alert("Форма успешно заполнена!");
-            return true;
-        }
-    </script>
-<a href="index.html">Главная</a>
+                    if (messageField.value.trim().length <= 10) {
+                        alert("Сообщение должно содержать более 10 символов.");
+                        messageField.focus(); // Курсор в поле сообщения
+                        return false;
+                    }
+
+                    alert("Форма успешно заполнена!");
+                    return true;
+                }
+            </script>
+        </td>
+    </tr>
+</table>
+
 </body>
 </html>
