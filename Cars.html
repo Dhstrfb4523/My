@@ -4,13 +4,23 @@
     <meta charset="utf-8">
     <title>Выбор и увеличение картинок</title>
     <style>
+        body {
+            margin: 0;
+            font-family: Arial, sans-serif;
+        }
+        .menu-col {
+            width: 180px;
+            min-width: 180px;
+            background-color: #f0f0f0;
+            vertical-align: top;
+            padding: 10px;
+        }
         .bas {
             position: relative;
-            width: 1000px;
+            width: 950px;
             margin: auto;
             height: 500px; 
         }
-
         .im {
             position: absolute;
             width: 300px;
@@ -18,7 +28,6 @@
             z-index: 1;
             cursor: pointer; 
         }
-
         #i1 { left: 10px; top: 10px; }
         #i2 { left: 322px; top: 10px; }
         #i3 { left: 634px; top: 10px; }
@@ -34,7 +43,6 @@
 
         addEventListener("mouseover", (ev) => {
             let e = ev.target;
-
             if (y === 2) return;
 
             if (e.tagName == "IMG") {
@@ -58,7 +66,6 @@
 
         addEventListener("click", (ev) => {
             let e = ev.target;
-
             if (e.tagName == "IMG") {
                 let t = document.getElementById(e.id).style;
 
@@ -66,7 +73,6 @@
                     let d = document.getElementById(e.id);
                     w = d.offsetLeft;
                     h = d.offsetTop;
-
                     y = 2;
 
                     for (let i = 1; i < 7; i++) {
@@ -83,8 +89,7 @@
                     t.width = 600 + "px";
                     t.left = 200 + "px";
                     t.top = 100 + "px";
-                } 
-                else {
+                } else {
                     y = 1;
 
                     for (let i = 1; i < 7; i++) {
@@ -107,16 +112,25 @@
         });
     </script>
 </head>
-
 <body>
-    <div class="bas">
-        <img id="i1" class="im" src="img/p1.png" alt="Фото">
-        <img id="i2" class="im" src="img/p2.png" alt="Фото">
-        <img id="i3" class="im" src="img/p3.png" alt="Фото">
-        <img id="i4" class="im" src="img/p4.png" alt="Фото">
-        <img id="i5" class="im" src="img/p5.png" alt="Фото">
-        <img id="i6" class="im" src="img/p6.png" alt="Фото">
-    </div>
+
+<table width="100%" cellpadding="0" cellspacing="0">
+    <tr>
+        <td class="menu-col">
+            <script src="menu.js"></script>
+        </td>
+        <td valign="top">
+            <div class="bas">
+                <img id="i1" class="im" src="img/p1.png" alt="Фото">
+                <img id="i2" class="im" src="img/p2.png" alt="Фото">
+                <img id="i3" class="im" src="img/p3.png" alt="Фото">
+                <img id="i4" class="im" src="img/p4.png" alt="Фото">
+                <img id="i5" class="im" src="img/p5.png" alt="Фото">
+                <img id="i6" class="im" src="img/p6.png" alt="Фото">
+            </div>
+        </td>
+    </tr>
+</table>
+
 </body>
-    <a href="index.html">Главная</a>
 </html>
