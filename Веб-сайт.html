@@ -7,7 +7,6 @@
         body {
             font-family: Arial, sans-serif;
             margin: 0;
-            padding: 20px;
             transition: background 0.3s, color 0.3s;
         }
         body.light {
@@ -17,6 +16,18 @@
         body.dark {
             background: #1e1e1e;
             color: #eee;
+        }
+        .menu-cell {
+            transition: background 0.3s;
+        }
+        body.light .menu-cell {
+            background: #f0f0f0;
+        }
+        body.dark .menu-cell {
+            background: #252525;
+        }
+        .content {
+            padding: 20px;
         }
         h1 { color: inherit; }
         p  { color: inherit; }
@@ -51,32 +62,41 @@
 </head>
 <body class="light">
 
-    <h1>Хай</h1>
-    <p>Это сайт со сменой темы.</p>
-    <img src="https://via.placeholder.com/200x120?text=Фото">
-    <div class="card">
-        <h3>ПК:</h3>
-        <ul>
-            <li>Видеокарта</li>
-            <li>Процессор</li>
-            <li>SSD</li>
-        </ul>
-    </div>
-    <p><a href="#">нажмите здесь</a></p>
+<table width="100%" cellpadding="5" cellspacing="0">
+    <tr>
+        <td width="150" valign="top" class="menu-cell">
+            <script src="menu.js"></script>
+        </td>
+        <td valign="top" class="content">
+            <h1>Хай</h1>
+            <p>Это сайт со сменой темы.</p>
+            <img src="https://via.placeholder.com/200x120?text=Фото">
+            <div class="card">
+                <h3>ПК:</h3>
+                <ul>
+                    <li>Видеокарта</li>
+                    <li>Процессор</li>
+                    <li>SSD</li>
+                </ul>
+            </div>
+            <p><a href="#">нажмите здесь</a></p>
 
-    <button onclick="toggleTheme()">Сменить тему</button>
-    <script>
-        function toggleTheme() {
-            const body = document.body;
-            if (body.classList.contains('light')) {
-                body.classList.remove('light');
-                body.classList.add('dark');
-            } else {
-                body.classList.remove('dark');
-                body.classList.add('light');
-            }
-        }
-    </script>
-<a href="index.html">Главная</a>
+            <button onclick="toggleTheme()">Сменить тему</button>
+            <script>
+                function toggleTheme() {
+                    const body = document.body;
+                    if (body.classList.contains('light')) {
+                        body.classList.remove('light');
+                        body.classList.add('dark');
+                    } else {
+                        body.classList.remove('dark');
+                        body.classList.add('light');
+                    }
+                }
+            </script>
+        </td>
+    </tr>
+</table>
+
 </body>
 </html>
