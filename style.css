@@ -1,91 +1,91 @@
 body {
-    margin: 0;
-    font-family: "Segoe UI", Arial, sans-serif;
+    margin: 0 !important;
+    font-family: "Segoe UI", Arial, sans-serif !important;
     color: #333333;
     line-height: 1.5;
-    background-color: #ffffff;
 }
 
 body > table > tbody > tr > td:first-child,
-body > table > tr > td:first-child {
-    width: 230px;
-    min-width: 230px;
-    padding: 20px 15px;
-    background-color: #f4f6f9;
-    border-right: 1px solid #dce1e7;
-    vertical-align: top;
+body > table > tr > td:first-child,
+.menu-col,
+.menu-cell {
+    width: 230px !important;
+    min-width: 230px !important;
+    max-width: 230px !important;
+    padding: 20px 15px !important;
+    background-color: #f4f6f9 !important;
+    border-right: 1px solid #dce1e7 !important;
+    vertical-align: top !important;
+    box-sizing: border-box !important;
 }
 
 body > table > tbody > tr > td:last-child,
 body > table > tr > td:last-child {
-    padding: 20px 30px;
-    vertical-align: top;
+    padding: 20px 30px !important;
+    vertical-align: top !important;
 }
 
 #site-menu-title {
-    margin: 0 0 15px 10px;
-    font-size: 18px;
-    color: #2c3e50;
-    border-bottom: 2px solid #3b5998;
-    padding-bottom: 8px;
+    margin: 0 0 15px 10px !important;
+    padding: 0 0 8px 0 !important;
+    font-family: "Segoe UI", Arial, sans-serif !important;
+    font-size: 18px !important;
+    font-weight: bold !important;
+    color: #2c3e50 !important;
+    border-bottom: 2px solid #3b5998 !important;
+    text-align: left !important;
 }
 
+
 #site-menu {
-    list-style: none;
-    padding: 0;
-    margin: 0;
+    list-style: none !important;
+    padding: 0 !important;
+    margin: 0 !important;
+    text-align: left !important;
 }
 
 #site-menu li {
-    margin-bottom: 4px;
+    margin: 0 0 4px 0 !important;
+    padding: 0 !important;
+    list-style: none !important;
 }
 
 #site-menu a {
-    display: block;
-    padding: 8px 12px;
-    text-decoration: none;
-    color: #2c3e50;
-    border-radius: 6px;
-    font-size: 14px;
-    transition: background-color 0.2s, color 0.2s, padding-left 0.2s;
+    display: block !important;
+    padding: 8px 12px !important;
+    text-decoration: none !important;
+    color: #2c3e50 !important;
+    border-radius: 6px !important;
+    font-family: "Segoe UI", Arial, sans-serif !important;
+    font-size: 14px !important;
+    font-weight: normal !important;
+    line-height: 1.4 !important;
+    background: transparent !important;
+    transition: background-color 0.2s, color 0.2s, padding-left 0.2s !important;
 }
 
 #site-menu a:hover {
-    background-color: #e2e8f0;
-    color: #1a365d;
-    padding-left: 16px;
-}
-
-h1, h2 {
-    color: #1e293b;
-}
-
-img, video {
-    border-radius: 8px;
-}
-
-body.dark {
-    background-color: #1e1e1e;
-    color: #eeeeee;
+    background-color: #e2e8f0 !important;
+    color: #1a365d !important;
+    padding-left: 16px !important;
 }
 
 body.dark > table > tbody > tr > td:first-child,
-body.dark > table > tr > td:first-child {
-    background-color: #252526;
-    border-right: 1px solid #3e3e42;
+body.dark > table > tr > td:first-child,
+body.dark .menu-cell {
+    background-color: #252526 !important;
+    border-right: 1px solid #3e3e42 !important;
 }
 
-body.dark #site-menu-title,
-body.dark h1,
-body.dark h2 {
-    color: #f1f5f9;
+body.dark #site-menu-title {
+    color: #f1f5f9 !important;
 }
 
 body.dark #site-menu a {
-    color: #cccccc;
+    color: #cccccc !important;
 }
 
 body.dark #site-menu a:hover {
-    background-color: #37373d;
-    color: #ffffff;
+    background-color: #37373d !important;
+    color: #ffffff !important;
 }
