@@ -9,14 +9,12 @@ function showData() {
     var msg = "<H3>Введённая информация:</H3>";
     msg += "<P><B>Имя:</B> " + form.name.value + "</P>";
     
-    // Пол
     for (var i = 0; i < form.gender.length; i++) {
         if (form.gender[i].checked) msg += "<P><B>Пол:</B> " + form.gender[i].value + "</P>";
     }
     
     msg += "<P><B>Курс:</B> " + form.course.value + "</P>";
-    
-    // Языки
+  
     var langs = "";
     for (var i = 0; i < form.lang.length; i++) {
         if (form.lang[i].checked) langs += form.lang[i].value;
@@ -25,7 +23,6 @@ function showData() {
     
     msg += "<P><B>О себе:</B> " + form.about.value + "</P>";
     
-    // Выводим на страницу
     document.getElementById("result").innerHTML = msg;
 }
 </SCRIPT>
@@ -59,7 +56,6 @@ function showData() {
 <INPUT TYPE='reset' VALUE='Сброс значений полей'>
 </FORM>
 
-<!-- Сюда будет выводиться информация -->
 <DIV ID="result" STYLE="margin-top: 20px; padding: 15px; border: 1px solid #333; background: #f0f0f0;"></DIV>
 
 <BR>
