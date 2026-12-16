@@ -1,35 +1,91 @@
 body {
-  font-family: "Segoe UI", Arial, "Segoe UI Emoji", "Apple Color Emoji", "Noto Color Emoji", sans-serif;
+    margin: 0;
+    font-family: "Segoe UI", Arial, sans-serif;
+    color: #333333;
+    line-height: 1.5;
+    background-color: #ffffff;
 }
 
-h1 {
-  font-size: 32px;
-  font-weight: bold;
-  margin-bottom: 20px;
+body > table > tbody > tr > td:first-child,
+body > table > tr > td:first-child {
+    width: 230px;
+    min-width: 230px;
+    padding: 20px 15px;
+    background-color: #f4f6f9;
+    border-right: 1px solid #dce1e7;
+    vertical-align: top;
 }
 
-ol {
-  font-size: 18px;
-  padding-left: 40px;
+body > table > tbody > tr > td:last-child,
+body > table > tr > td:last-child {
+    padding: 20px 30px;
+    vertical-align: top;
 }
 
-ol ol {
-  padding-left: 30px;
+#site-menu-title {
+    margin: 0 0 15px 10px;
+    font-size: 18px;
+    color: #2c3e50;
+    border-bottom: 2px solid #3b5998;
+    padding-bottom: 8px;
 }
 
-ul {
-  list-style-type: none;
-  padding-left: 30px;
+#site-menu {
+    list-style: none;
+    padding: 0;
+    margin: 0;
 }
 
-ul li {
-  font-size: 16px;
-  padding: 2px 0;
+#site-menu li {
+    margin-bottom: 4px;
 }
 
-ul li {
-  content: "🔥";
-  position: absolute;
-  left: 0;
-  top: 0;
+#site-menu a {
+    display: block;
+    padding: 8px 12px;
+    text-decoration: none;
+    color: #2c3e50;
+    border-radius: 6px;
+    font-size: 14px;
+    transition: background-color 0.2s, color 0.2s, padding-left 0.2s;
+}
+
+#site-menu a:hover {
+    background-color: #e2e8f0;
+    color: #1a365d;
+    padding-left: 16px;
+}
+
+h1, h2 {
+    color: #1e293b;
+}
+
+img, video {
+    border-radius: 8px;
+}
+
+body.dark {
+    background-color: #1e1e1e;
+    color: #eeeeee;
+}
+
+body.dark > table > tbody > tr > td:first-child,
+body.dark > table > tr > td:first-child {
+    background-color: #252526;
+    border-right: 1px solid #3e3e42;
+}
+
+body.dark #site-menu-title,
+body.dark h1,
+body.dark h2 {
+    color: #f1f5f9;
+}
+
+body.dark #site-menu a {
+    color: #cccccc;
+}
+
+body.dark #site-menu a:hover {
+    background-color: #37373d;
+    color: #ffffff;
 }
