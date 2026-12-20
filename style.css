@@ -10,15 +10,22 @@
     }
 }
 
-/* Базовые настройки страницы */
+/* Базовые настройки страницы и стильный комбинированный фон */
 body {
     margin: 0 !important;
     font-family: "Segoe UI", system-ui, -apple-system, Roboto, Arial, sans-serif !important;
     color: #1e293b;
     line-height: 1.6;
-    background: linear-gradient(135deg, #f8fafc 0%, #eef2ff 100%);
+    background-color: #e0e7ff;
+    background-image: 
+        radial-gradient(at 100% 0%, rgba(191, 219, 254, 0.7) 0px, transparent 50%),
+        radial-gradient(at 100% 100%, rgba(221, 214, 254, 0.7) 0px, transparent 50%),
+        radial-gradient(#94a3b8 0.75px, transparent 0.75px);
+    background-size: 100% 100%, 100% 100%, 24px 24px;
+    background-attachment: fixed;
     overflow-y: scroll;
 }
+
 
 /* Красивая полоса прокрутки */
 ::-webkit-scrollbar {
