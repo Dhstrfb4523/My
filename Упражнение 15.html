@@ -9,57 +9,120 @@
 
 <table width="100%" cellpadding="5" cellspacing="0">
     <tr>
-        <!-- Левая колонка с меню -->
         <td width="150" valign="top" bgcolor="#f0f0f0">
             <script src="menu.js"></script>
         </td>
-
-        <!-- Правая колонка с изображениями-картами -->
         <td valign="top">
-            <IMG src="прямоугольник.gif" usemap="#map1"> 
+            <h1>Изображения-карты</h1>
+            <h2>1. Навигация по треугольникам</h2>
+            <IMG src="прямоугольник.gif" width="800" height="300" usemap="#map1" alt="Прямоугольник"> 
             <MAP name="map1"> 
-                <!-- Левый треугольник--> 
                 <AREA 
-                coords="50,60,10" 
-                shape="circle" 
+                shape="poly" 
+                coords="0,0, 345,105, 0,300" 
                 href="index.html" 
                 alt="Переход на главную" 
                 title="Переход на главную"> 
-                <!-- Верхний треугольник--> 
+
                 <AREA 
-                coords="100,30,10" 
-                shape="circle" 
+                shape="poly" 
+                coords="180,0, 480,0, 345,105" 
                 href="Anketa.html" 
                 alt="Переход к анкете" 
                 title="Переход к анкете"> 
-                <!-- Правый треугольник--> 
+
                 <AREA 
-                coords="180,60,10" 
-                shape="circle" 
+                shape="poly" 
+                coords="480,0, 800,0, 800,300, 345,105" 
                 href="Tables.html" 
                 alt="Переход к таблицам" 
                 title="Переход к таблицам"> 
-                <!-- Нижний треугольник--> 
+
                 <AREA 
-                coords="100,100,10" 
-                shape="circle" 
+                shape="poly" 
+                coords="0,300, 345,105, 670,300" 
                 href="Упражнение 4.html" 
                 alt="Переход к упражнению 4" 
                 title="Переход к упражнению 4"> 
             </MAP>
               
-            <IMG src="Карта.gif" usemap="#map2"> 
+            <h2>2. Карта города Слободского (наведите на объекты)</h2>
+            <IMG src="Карта.gif" width="800" height="500" usemap="#map2" alt="Карта города"> 
             <MAP name="map2">
                 <AREA 
-                coords="100,30,10" 
-                shape="circle"  
-                href="index.html"
-                alt="Домой" 
-                title="Домой"> 
+                shape="circle" 
+                coords="445,175, 25" 
+                href="https://slobkoll.ru" 
+                target="_blank"
+                alt="Педагогический колледж" 
+                title="Слободской колледж педагогики и социальных отношений (нажмите, чтобы открыть сайт)"> 
+
+                <AREA 
+                shape="circle" 
+                coords="395,100, 25" 
+                href="#" 
+                onclick="return false;"
+                alt="Колокольня" 
+                title="Колокольня — историческая достопримечательность с видом на город"> 
+
+                <AREA 
+                shape="circle" 
+                coords="460,130, 22" 
+                href="#" 
+                onclick="return false;"
+                alt="Восточная башня" 
+                title="Восточная башня — памятник архитектуры"> 
+
+                <AREA 
+                shape="circle" 
+                coords="345,35, 25" 
+                href="#" 
+                onclick="return false;"
+                alt="Христорождественский монастырь" 
+                title="Христорождественский женский монастырь"> 
+
+                <AREA 
+                shape="circle" 
+                coords="230,195, 20" 
+                href="#" 
+                onclick="return false;"
+                alt="Школа № 5" 
+                title="МКОУ СОШ № 5 г. Слободского"> 
+
+                <AREA 
+                shape="circle" 
+                coords="570,340, 25" 
+                href="#" 
+                onclick="return false;"
+                alt="Краеведческий музей" 
+                title="Слободской краеведческий музей"> 
+
+                <AREA 
+                shape="circle" 
+                coords="615,390, 22" 
+                href="#" 
+                onclick="return false;"
+                alt="Усадьба Плюснина" 
+                title="Усадьба Плюснина — достопримечательность"> 
+
+                <AREA 
+                shape="circle" 
+                coords="440,375, 25" 
+                href="#" 
+                onclick="return false;"
+                alt="Продуктовый рынок" 
+                title="Центральный продуктовый рынок"> 
+
+                <AREA 
+                shape="circle" 
+                coords="460,485, 20" 
+                href="#" 
+                onclick="return false;"
+                alt="Гимназия" 
+                title="Гимназия г. Слободского"> 
             </MAP> 
         </td>
     </tr>
 </table>
-
 </BODY> 
 </HTML>
