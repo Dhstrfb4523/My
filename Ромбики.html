@@ -3,8 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Обработчики событий для ромбов</title>
-    <link rel="stylesheet" href="style.css">
+    <title>Простые ромбы</title>
     <style>
         body {
             margin: 0;
@@ -30,9 +29,7 @@
       
         .rhombus {
             transform: rotate(45deg); 
-            transition: all 0.5s ease; 
             cursor: pointer;
-            box-shadow: 0 4px 6px rgba(0,0,0,0.3);
         }
 
         #rhombus-1 {
@@ -77,38 +74,24 @@
         r1.addEventListener('click', function() {
             const randomColor = '#' + Math.floor(Math.random()*16777215).toString(16);
             this.style.backgroundColor = randomColor;
-            this.style.transform = 'rotate(45deg) scale(0.9)';
-            setTimeout(() => {
-                this.style.transform = 'rotate(45deg) scale(1)';
-            }, 200);
         });
 
         r2.addEventListener('mouseenter', function() {
-            this.style.transform = 'rotate(0deg)';
             this.style.borderRadius = '50%';
             this.style.backgroundColor = 'yellow'; 
         });
 
         r2.addEventListener('mouseleave', function() {
-            this.style.transform = 'rotate(45deg)';
             this.style.borderRadius = '0';
             this.style.backgroundColor = 'green';
         });
-      
+
         r3.addEventListener('dblclick', function() {
-            if (this.style.transform === 'rotate(45deg) translateY(-100px) scale(1.5)') {
-                this.style.transform = 'rotate(45deg)';
-                this.style.position = 'static';
+            if (this.style.backgroundColor === 'orange') {
+                this.style.backgroundColor = 'red';
             } else {
-                this.style.transform = 'rotate(45deg) scale(1.5)';
-                this.style.marginTop = '-50px';
-                this.style.boxShadow = '0 10px 20px rgba(0,0,0,0.5)';
+                this.style.backgroundColor = 'orange';
             }
-        });
-        
-        r3.addEventListener('mouseout', function() {
-             this.style.transform = 'rotate(45deg) scale(1)';
-             this.style.backgroundColor = 'red';
         });
     </script>
 </body>
